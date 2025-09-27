@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'wouter';
 import { Search, Heart, User, Menu, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +12,7 @@ interface HeaderProps {
 
 export default function Header({ onAuthClick, onMenuClick }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [location] = useLocation();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,24 +46,48 @@ export default function Header({ onAuthClick, onMenuClick }: HeaderProps) {
           <div className="hidden lg:flex flex-1 items-center space-x-8 mx-8">
             {/* Navigation Links */}
             <nav className="flex items-center space-x-6">
-              <a href="/" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-home">
+              <Link 
+                href="/" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/' ? 'text-primary' : ''}`}
+                data-testid="nav-home"
+              >
                 Home
-              </a>
-              <a href="/bikes" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-bikes">
+              </Link>
+              <Link 
+                href="/bikes" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/bikes' ? 'text-primary' : ''}`}
+                data-testid="nav-bikes"
+              >
                 Bikes
-              </a>
-              <a href="/scooters" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-scooters">
+              </Link>
+              <Link 
+                href="/scooters" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/scooters' ? 'text-primary' : ''}`}
+                data-testid="nav-scooters"
+              >
                 Scooters
-              </a>
-              <a href="/evs" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-evs">
+              </Link>
+              <Link 
+                href="/evs" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/evs' ? 'text-primary' : ''}`}
+                data-testid="nav-evs"
+              >
                 EVs
-              </a>
-              <a href="/used" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-used">
+              </Link>
+              <Link 
+                href="/used" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/used' ? 'text-primary' : ''}`}
+                data-testid="nav-used"
+              >
                 Used
-              </a>
-              <a href="/showroom" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-showroom">
+              </Link>
+              <Link 
+                href="/showroom" 
+                className={`text-sm font-medium hover:text-primary transition-colors ${location === '/showroom' ? 'text-primary' : ''}`}
+                data-testid="nav-showroom"
+              >
                 Showroom
-              </a>
+              </Link>
             </nav>
 
             {/* Search Bar */}
@@ -140,24 +166,48 @@ export default function Header({ onAuthClick, onMenuClick }: HeaderProps) {
         {/* Mobile Navigation */}
         <div className="lg:hidden pb-4 border-t border-border mt-4 pt-4">
           <nav className="grid grid-cols-3 gap-4">
-            <a href="/" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-home">
+            <Link 
+              href="/" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-home"
+            >
               Home
-            </a>
-            <a href="/bikes" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-bikes">
+            </Link>
+            <Link 
+              href="/bikes" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/bikes' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-bikes"
+            >
               Bikes
-            </a>
-            <a href="/scooters" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-scooters">
+            </Link>
+            <Link 
+              href="/scooters" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/scooters' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-scooters"
+            >
               Scooters
-            </a>
-            <a href="/evs" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-evs">
+            </Link>
+            <Link 
+              href="/evs" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/evs' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-evs"
+            >
               EVs
-            </a>
-            <a href="/used" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-used">
+            </Link>
+            <Link 
+              href="/used" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/used' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-used"
+            >
               Used
-            </a>
-            <a href="/showroom" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-showroom">
+            </Link>
+            <Link 
+              href="/showroom" 
+              className={`text-center py-2 text-sm font-medium hover:text-primary transition-colors ${location === '/showroom' ? 'text-primary' : ''}`}
+              data-testid="nav-mobile-showroom"
+            >
               Showroom
-            </a>
+            </Link>
           </nav>
         </div>
       </div>
