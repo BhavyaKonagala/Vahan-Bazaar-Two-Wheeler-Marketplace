@@ -9,6 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import NotFound from "@/pages/not-found";
 
+// Import page components
+import BikesPage from "@/pages/Bikes";
+import ScootersPage from "@/pages/Scooters";
+import EVsPage from "@/pages/EVs";
+import UsedPage from "@/pages/Used";
+import ShowroomPage from "@/pages/Showroom";
+
 // Import all components
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -488,6 +495,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/bikes" component={BikesPage} />
+      <Route path="/scooters" component={ScootersPage} />
+      <Route path="/evs" component={EVsPage} />
+      <Route path="/used" component={UsedPage} />
+      <Route path="/showroom" component={ShowroomPage} />
       <Route component={NotFound} />
     </Switch>
   );

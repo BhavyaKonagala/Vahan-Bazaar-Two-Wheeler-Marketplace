@@ -40,18 +40,60 @@ export default function Header({ onAuthClick, onMenuClick }: HeaderProps) {
             </div>
           </div>
 
-          {/* Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+          {/* Navigation & Search */}
+          <div className="hidden lg:flex flex-1 items-center space-x-8 mx-8">
+            {/* Navigation Links */}
+            <nav className="flex items-center space-x-6">
+              <a href="/" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-home">
+                Home
+              </a>
+              <a href="/bikes" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-bikes">
+                Bikes
+              </a>
+              <a href="/scooters" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-scooters">
+                Scooters
+              </a>
+              <a href="/evs" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-evs">
+                EVs
+              </a>
+              <a href="/used" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-used">
+                Used
+              </a>
+              <a href="/showroom" className="text-sm font-medium hover:text-primary transition-colors" data-testid="nav-showroom">
+                Showroom
+              </a>
+            </nav>
+
+            {/* Search Bar */}
+            <div className="flex-1 max-w-md">
+              <form onSubmit={handleSearch} className="w-full">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                  <Input
+                    type="search"
+                    placeholder="Search bikes, scooters, brands..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 pr-4 py-2 w-full"
+                    data-testid="input-search"
+                  />
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {/* Mobile Navigation & Search */}
+          <div className="lg:hidden flex-1 mx-4">
             <form onSubmit={handleSearch} className="w-full">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
                   type="search"
-                  placeholder="Search bikes, scooters, brands..."
+                  placeholder="Search..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10 pr-4 py-2 w-full"
-                  data-testid="input-search"
+                  data-testid="input-search-mobile"
                 />
               </div>
             </form>
@@ -95,21 +137,28 @@ export default function Header({ onAuthClick, onMenuClick }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Search */}
-        <div className="md:hidden pb-4">
-          <form onSubmit={handleSearch}>
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input
-                type="search"
-                placeholder="Search bikes, scooters, brands..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full"
-                data-testid="input-search-mobile"
-              />
-            </div>
-          </form>
+        {/* Mobile Navigation */}
+        <div className="lg:hidden pb-4 border-t border-border mt-4 pt-4">
+          <nav className="grid grid-cols-3 gap-4">
+            <a href="/" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-home">
+              Home
+            </a>
+            <a href="/bikes" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-bikes">
+              Bikes
+            </a>
+            <a href="/scooters" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-scooters">
+              Scooters
+            </a>
+            <a href="/evs" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-evs">
+              EVs
+            </a>
+            <a href="/used" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-used">
+              Used
+            </a>
+            <a href="/showroom" className="text-center py-2 text-sm font-medium hover:text-primary transition-colors" data-testid="nav-mobile-showroom">
+              Showroom
+            </a>
+          </nav>
         </div>
       </div>
     </header>
